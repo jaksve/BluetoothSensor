@@ -35,14 +35,14 @@ class MainActivity : ComponentActivity() {
                                     if (deviceAddress.isEmpty()) {
                                         navController.navigate("measurement/$source")
                                     } else {
-                                        navController.navigate("measurement/$source/$deviceAddress")
+                                        navController.navigate("measurement/$source?deviceAddress=$deviceAddress")
                                     }
                                 },
                                 onOpenHistory = { navController.navigate("history") },
                             )
                         }
                         composable(
-                            route = "measurement/{source}/{deviceAddress}",
+                            route = "measurement/{source}?deviceAddress={deviceAddress}",
                             arguments = listOf(
                                 navArgument("source") { type = NavType.StringType },
                                 navArgument("deviceAddress") {
