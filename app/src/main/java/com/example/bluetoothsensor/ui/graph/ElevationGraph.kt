@@ -23,7 +23,7 @@ fun ElevationGraph(
     modifier: Modifier = Modifier,
 ) {
     val ewmaColor = MaterialTheme.colorScheme.primary
-    val fusedColor = MaterialTheme.colorScheme.secondary
+    val fusedColor = MaterialTheme.colorScheme.onPrimary//secondary
     val axisColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
 
     Column(modifier = modifier) {
@@ -31,8 +31,8 @@ fun ElevationGraph(
             val width = size.width
             val height = size.height
             val pad = 40f
-            drawLine(axisColor, Offset(pad, pad), Offset(pad, height - pad), strokeWidth = 2f)
-            drawLine(axisColor, Offset(pad, height - pad), Offset(width - pad, height - pad), strokeWidth = 2f)
+            drawLine(axisColor, Offset(pad, pad), Offset(pad, height - pad), strokeWidth = 1f)
+            drawLine(axisColor, Offset(pad, height - pad), Offset(width - pad, height - pad), strokeWidth = 1f)
             if (samples.size < 2) return@Canvas
 
             val minT = samples.first().timestampMs.toFloat()
